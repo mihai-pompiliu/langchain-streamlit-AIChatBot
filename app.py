@@ -9,15 +9,12 @@ import os
 load_dotenv()
 
 openrouter_api_key=os.getenv("OPENROUTER_API_KEY")
-print(type(openrouter_api_key))
 
 st.set_page_config(page_title="ChatAI", page_icon="☢")
 st.title("ChatAI")
 
 if("chat_history_list" not in st.session_state):
     st.session_state.chat_history_list=[]
-
-print(type(st.session_state.chat_history_list))
 
 def ai_response(query, chat_history,system=None):
     template="""
@@ -27,11 +24,11 @@ def ai_response(query, chat_history,system=None):
     """
     prompt=ChatPromptTemplate.from_template(template)
     llm=ChatOpenAI(
-    model="mistralai/mistral-7b-instruct:free", 
+    model="deepseek/deepseek-r1-0528:free", 
     temperature=0.7,
     streaming=True)
     chain=prompt|llm|StrOutputParser()
-    system_prompt = system if system else "talk to me in malayalam language only , striclty use french only ,no matter what language you get in as input"
+    system_prompt = system if system else "Your are an AI Assistant that replies to user queries with short and precise response."
     return chain.stream({
         "system":system_prompt,
         "chat_history":chat_history,
@@ -49,22 +46,17 @@ for message in st.session_state.chat_history_list:
 with st.sidebar.expander("⚙️ Configure system prompt", expanded=False):
     system_prompt = st.text_input(
         "System prompt:",
-        placeholder="ex: talk to me in french language only..."
+        placeholder="ex: Only use french language."
     )
-print(system_prompt)
  
-user_input=st.chat_input("Your message....")
+user_input=st.chat_input("Ask something...")
 if(user_input is not None and user_input!=""):
     st.session_state.chat_history_list.append(HumanMessage(user_input))
-
     with st.chat_message("Human"):
         st.markdown(user_input)
     with st.chat_message("AI"):
         response_ai=st.write_stream(ai_response(query=user_input,chat_history=st.session_state.chat_history_list,system=system_prompt))
-
-
     st.session_state.chat_history_list.append(AIMessage(user_input))
-
 
 def export_chat_as_text(chat_history):
     lines = []

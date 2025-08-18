@@ -27,11 +27,41 @@ The app supports context-aware conversations, dynamic system prompts, streaming 
 
 ---
 
+
 ## 🛠️ Setup Instructions
 
 1. **Clone the repo**
+    ```bash
+    git clone https://github.com/your-user-name/your-repo-name.git
+    cd your-repo-name
+    ```
 
-```bash
-git clone https://github.com/your-user-name/your-repo-name.git
-cd your-repo-name
+2. **Create Python virtual environment**
+    ```bash
+    python3 -m venv ourenv
+    source venv/bin/activate   # or venv\Scripts\activate on Windows
+    ```
 
+3. **Install dependencies**
+    ```bash
+    pip install -r requirements.txt
+    ```
+
+4. **Get your API key**
+   - Create an account at <https://openrouter.ai>
+   - Copy your **OpenRouter API key**
+   - make appropriate changes to model name in the model parameter inside  ChatOpenAI() as per your model choice from OpenRouter API
+   - Paste the OPENAI_API_KEY and OPENAI_BASE_URL into a file named `.env` in the project root:
+
+    ```
+    OPENROUTER_API_KEY=your_api_key_here
+    OPENAI_API_KEY=your_api_key_here
+    OPENAI_BASE_URL=https://openrouter.ai/api/v1
+    ```
+
+5. **Run the app**
+    ```bash
+    streamlit run --server.runOnSave true app.py
+    ```
+
+---
