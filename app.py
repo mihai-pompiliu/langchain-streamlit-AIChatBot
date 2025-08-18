@@ -56,7 +56,7 @@ if(user_input is not None and user_input!=""):
         st.markdown(user_input)
     with st.chat_message("AI"):
         response_ai=st.write_stream(ai_response(query=user_input,chat_history=st.session_state.chat_history_list,system=system_prompt))
-    st.session_state.chat_history_list.append(AIMessage(user_input))
+    st.session_state.chat_history_list.append(AIMessage(response_ai))
 
 def export_chat_as_text(chat_history):
     lines = []
