@@ -17,6 +17,9 @@ The app supports context-aware conversations, dynamic system prompts, streaming 
 | 📄 Export conversation       | Download full transcript as a `.txt` file                                  |
 
 ---
+![Demo Screenshot](ChatAI.png)
+![Demo Screenshot](conversation.png)
+---
 
 ## 📦 Tech Stack
 
